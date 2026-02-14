@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gold Vault — Swarm &amp; Bee</title>
+  <meta name="description" content="Sovereign training data. Audited, graded, ready to deploy. Medical, compute, and agent economy gold packs from Swarm & Bee.">
+  <meta property="og:title" content="Gold Vault — Swarm & Bee">
+  <meta property="og:description" content="Sovereign training data. Audited, graded, ready to deploy.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://gold.swarmandbee.com">
+  <link rel="icon" type="image/svg+xml" href="https://swarmandbee.com/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #080808;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: #888;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection {
+      background: rgba(200,175,100,0.15);
+    }
+
+    a { color: #888; text-decoration: none; transition: color 0.3s; }
+    a:hover { color: #e0e0e0; }
+
+    /* ── Layout ── */
+
+    .wrapper {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 6rem 2rem 4rem;
+    }
+
+    /* ── Header ── */
+
+    .header {
+      margin-bottom: 5rem;
+    }
+
+    .firm {
+      font-size: 0.65rem;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #444;
+      margin-bottom: 2.4rem;
+    }
+
+    .firm a { color: #444; }
+    .firm a:hover { color: #888; }
+
+    .vault-title {
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      font-weight: 300;
+      letter-spacing: 0.06em;
+      color: #e0e0e0;
+      margin-bottom: 1.2rem;
+    }
+
+    .vault-sub {
+      font-size: 0.85rem;
+      font-weight: 300;
+      color: #666;
+      max-width: 520px;
+      line-height: 1.8;
+    }
+
+    /* ── Dividers ── */
+
+    .rule {
+      width: 40px;
+      height: 1px;
+      background: #222;
+      margin: 3.5rem 0;
+    }
+
+    .rule-full {
+      width: 100%;
+      height: 1px;
+      background: #151515;
+      margin: 2.5rem 0;
+    }
+
+    /* ── Inventory ── */
+
+    .section-label {
+      font-size: 0.6rem;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: #555;
+      margin-bottom: 2rem;
+    }
+
+    .pack {
+      margin-bottom: 2.8rem;
+    }
+
+    .pack-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 0.6rem;
+    }
+
+    .pack-name {
+      font-size: 1rem;
+      font-weight: 400;
+      color: #e0e0e0;
+      letter-spacing: 0.02em;
+    }
+
+    .pack-count {
+      font-size: 0.75rem;
+      font-weight: 400;
+      color: #c8af64;
+      letter-spacing: 0.05em;
+    }
+
+    .pack-meta {
+      font-size: 0.72rem;
+      color: #555;
+      line-height: 1.9;
+    }
+
+    .pack-meta span {
+      display: inline-block;
+      margin-right: 1.6em;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.58rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.6rem;
+      border: 1px solid #1a1a1a;
+      color: #666;
+      margin-right: 0.4rem;
+      margin-top: 0.5rem;
+    }
+
+    .tag-live {
+      border-color: #1a2a1a;
+      color: #4a8a4a;
+    }
+
+    .tag-grinding {
+      border-color: #2a2a1a;
+      color: #8a8a4a;
+    }
+
+    /* ── Sample ── */
+
+    .sample {
+      margin-top: 3.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .sample-label {
+      font-size: 0.6rem;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: #555;
+      margin-bottom: 1.2rem;
+    }
+
+    .sample-block {
+      background: #0c0c0c;
+      border: 1px solid #151515;
+      padding: 1.6rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .sample-domain {
+      font-size: 0.58rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #555;
+      margin-bottom: 1rem;
+    }
+
+    .sample-q {
+      font-size: 0.8rem;
+      color: #999;
+      margin-bottom: 1rem;
+      line-height: 1.7;
+    }
+
+    .sample-a {
+      font-size: 0.8rem;
+      color: #bbb;
+      line-height: 1.8;
+      border-left: 1px solid #222;
+      padding-left: 1rem;
+    }
+
+    /* ── Tiers ── */
+
+    .tiers {
+      margin-top: 3.5rem;
+    }
+
+    .tier-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: #151515;
+      border: 1px solid #151515;
+      margin-top: 1.4rem;
+    }
+
+    .tier {
+      background: #0a0a0a;
+      padding: 1.6rem;
+    }
+
+    .tier-name {
+      font-size: 0.6rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #666;
+      margin-bottom: 0.8rem;
+    }
+
+    .tier-price {
+      font-size: 1.4rem;
+      font-weight: 300;
+      color: #e0e0e0;
+      margin-bottom: 0.6rem;
+    }
+
+    .tier-desc {
+      font-size: 0.7rem;
+      color: #555;
+      line-height: 1.8;
+    }
+
+    /* ── Process ── */
+
+    .process {
+      margin-top: 3.5rem;
+    }
+
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0;
+      margin-top: 1.4rem;
+    }
+
+    .step {
+      text-align: center;
+      padding: 1rem 0.4rem;
+      position: relative;
+    }
+
+    .step::after {
+      content: '';
+      position: absolute;
+      top: 1.2rem;
+      right: -2px;
+      width: 4px;
+      height: 1px;
+      background: #333;
+    }
+
+    .step:last-child::after { display: none; }
+
+    .step-label {
+      font-size: 0.55rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #555;
+    }
+
+    .step-num {
+      font-size: 0.5rem;
+      color: #333;
+      margin-bottom: 0.4rem;
+    }
+
+    /* ── CTA ── */
+
+    .cta {
+      margin-top: 4rem;
+      text-align: center;
+    }
+
+    .cta-btn {
+      display: inline-block;
+      font-size: 0.65rem;
+      font-weight: 400;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #888;
+      background: none;
+      border: 1px solid #222;
+      padding: 0.8rem 2.4rem;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.4s ease;
+    }
+
+    .cta-btn:hover {
+      color: #e0e0e0;
+      border-color: #444;
+    }
+
+    .cta-note {
+      font-size: 0.68rem;
+      color: #444;
+      margin-top: 1rem;
+    }
+
+    /* ── Footer ── */
+
+    .footer {
+      margin-top: 5rem;
+      padding-top: 2rem;
+      border-top: 1px solid #111;
+      text-align: center;
+      font-size: 0.68rem;
+      color: #333;
+    }
+
+    .footer a { color: #444; }
+    .footer a:hover { color: #888; }
+
+    /* ── Modal ── */
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.8);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .overlay.open { display: flex; opacity: 1; }
+
+    .dialog {
+      background: #111;
+      border: 1px solid #1a1a1a;
+      padding: 2.8rem 2.4rem;
+      width: 90%;
+      max-width: 400px;
+      position: relative;
+    }
+
+    .dialog-close {
+      position: absolute;
+      top: 1rem;
+      right: 1.2rem;
+      background: none;
+      border: none;
+      font-size: 1.2rem;
+      color: #444;
+      cursor: pointer;
+      font-family: inherit;
+      transition: color 0.3s;
+    }
+
+    .dialog-close:hover { color: #e0e0e0; }
+
+    .dialog h2 {
+      font-size: 0.75rem;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #888;
+      margin-bottom: 2rem;
+    }
+
+    .dialog label {
+      display: block;
+      font-size: 0.62rem;
+      font-weight: 400;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #555;
+      margin-bottom: 0.4rem;
+    }
+
+    .dialog input,
+    .dialog textarea,
+    .dialog select {
+      width: 100%;
+      padding: 0.65rem 0.7rem;
+      border: 1px solid #1a1a1a;
+      background: #0a0a0a;
+      font-family: inherit;
+      font-size: 0.82rem;
+      color: #ccc;
+      margin-bottom: 1.2rem;
+      outline: none;
+      transition: border-color 0.3s;
+      -webkit-appearance: none;
+    }
+
+    .dialog input:focus,
+    .dialog textarea:focus,
+    .dialog select:focus { border-color: #444; }
+
+    .dialog textarea { height: 80px; resize: vertical; }
+
+    .dialog-send {
+      width: 100%;
+      padding: 0.7rem;
+      background: #e0e0e0;
+      color: #080808;
+      border: none;
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .dialog-send:hover { background: #ccc; }
+
+    .dialog-ok {
+      display: none;
+      text-align: center;
+      padding: 1rem 0;
+      font-size: 0.82rem;
+      color: #888;
+    }
+
+    /* ── Responsive ── */
+
+    @media (max-width: 640px) {
+      .wrapper { padding: 4rem 1.4rem 3rem; }
+      .tier-grid { grid-template-columns: 1fr; }
+      .process-steps { grid-template-columns: repeat(5, 1fr); font-size: 0.9em; }
+      .pack-header { flex-direction: column; gap: 0.3rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="wrapper">
+
+  <!-- Header -->
+  <header class="header">
+    <p class="firm"><a href="https://swarmandbee.com">Swarm &amp; Bee</a></p>
+    <h1 class="vault-title">Gold Vault</h1>
+    <p class="vault-sub">Sovereign training data. Every pair harvested from primary sources, refined through multi-stage audit, graded by specialist models. Ready to fine-tune.</p>
+  </header>
+
+  <div class="rule"></div>
+
+  <!-- Pipeline -->
+  <section class="process">
+    <p class="section-label">Quality Pipeline</p>
+    <div class="process-steps">
+      <div class="step">
+        <p class="step-num">01</p>
+        <p class="step-label">Harvest</p>
+      </div>
+      <div class="step">
+        <p class="step-num">02</p>
+        <p class="step-label">Refine</p>
+      </div>
+      <div class="step">
+        <p class="step-num">03</p>
+        <p class="step-label">Audit</p>
+      </div>
+      <div class="step">
+        <p class="step-num">04</p>
+        <p class="step-label">Grade</p>
+      </div>
+      <div class="step">
+        <p class="step-num">05</p>
+        <p class="step-label">Deliver</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="rule"></div>
+
+  <!-- Inventory -->
+  <section>
+    <p class="section-label">Current Inventory</p>
+
+    <div class="pack">
+      <div class="pack-header">
+        <span class="pack-name">Spinal MRI Interpretations</span>
+        <span class="pack-count">3,391 gold pairs</span>
+      </div>
+      <p class="pack-meta">
+        <span>Domain: Neuroradiology</span>
+        <span>Avg quality: 8.6 / 10</span>
+        <span>Base: Qwen2.5-VL-7B</span>
+      </p>
+      <p class="pack-meta">
+        <span>5-dimension specialty rubric</span>
+        <span>70B cross-validated</span>
+      </p>
+      <span class="tag tag-grinding">Grinding</span>
+      <span class="tag">Lumbar Spine</span>
+      <span class="tag">Sagittal + Axial</span>
+    </div>
+
+    <div class="rule-full"></div>
+
+    <div class="pack">
+      <div class="pack-header">
+        <span class="pack-name">Pharmacology &amp; Drug Safety</span>
+        <span class="pack-count">667 gold pairs</span>
+      </div>
+      <p class="pack-meta">
+        <span>Domain: Clinical Pharmacology</span>
+        <span>Avg quality: 8.2 / 10</span>
+        <span>Base: Qwen2.5-7B</span>
+      </p>
+      <p class="pack-meta">
+        <span>DDI, adverse effects, dosing, contraindications</span>
+      </p>
+      <span class="tag tag-live">Live</span>
+      <span class="tag">Drug Safety</span>
+      <span class="tag">PK/PD</span>
+    </div>
+
+    <div class="rule-full"></div>
+
+    <div class="pack">
+      <div class="pack-header">
+        <span class="pack-name">Cardiology</span>
+        <span class="pack-count">315 gold pairs</span>
+      </div>
+      <p class="pack-meta">
+        <span>Domain: Interventional &amp; Clinical Cardiology</span>
+        <span>Base: Qwen2.5-7B</span>
+      </p>
+      <p class="pack-meta">
+        <span>ACS, heart failure, arrhythmia, GDMT protocols</span>
+      </p>
+      <span class="tag tag-live">Live</span>
+      <span class="tag">ACS</span>
+      <span class="tag">Heart Failure</span>
+      <span class="tag">Arrhythmia</span>
+    </div>
+
+    <div class="rule-full"></div>
+
+    <div class="pack">
+      <div class="pack-header">
+        <span class="pack-name">Sovereign Compute Intelligence</span>
+        <span class="pack-count">14,400+ gold pairs</span>
+      </div>
+      <p class="pack-meta">
+        <span>Domain: Infrastructure &amp; Edge AI</span>
+        <span>Base: Qwen2.5-7B</span>
+      </p>
+      <p class="pack-meta">
+        <span>GPU provisioning, sovereignty, deployment patterns, cost optimization</span>
+      </p>
+      <span class="tag tag-grinding">Grinding</span>
+      <span class="tag">Edge AI</span>
+      <span class="tag">Sovereignty</span>
+      <span class="tag">Infrastructure</span>
+    </div>
+
+    <div class="rule-full"></div>
+
+    <div class="pack">
+      <div class="pack-header">
+        <span class="pack-name">Agent Economy</span>
+        <span class="pack-count">49 gold pairs</span>
+      </div>
+      <p class="pack-meta">
+        <span>Domain: Autonomous Agent Infrastructure</span>
+        <span>Base: Qwen2.5-7B</span>
+      </p>
+      <p class="pack-meta">
+        <span>Agent routing, tool schemas, payment rails, orchestration</span>
+      </p>
+      <span class="tag tag-grinding">Grinding</span>
+      <span class="tag">ERC-8004</span>
+      <span class="tag">x402</span>
+    </div>
+  </section>
+
+  <div class="rule"></div>
+
+  <!-- Sample -->
+  <section class="sample">
+    <p class="section-label">Sample Pair</p>
+
+    <div class="sample-block">
+      <p class="sample-domain">Spinal MRI — Neuroradiology</p>
+      <p class="sample-q">Patient: 57F, chronic low back pain (2 years), onset after repetitive bending. Paraspinal tenderness at L4-L5. Axial T2-weighted MRI at L2/L3.</p>
+      <div class="sample-a">
+        <strong>Findings, L2/L3:</strong> Mild disc dehydration with increased T2 signal intensity, suggestive of degenerative change. No focal herniation or significant bulging. Central canal patent without stenosis. Bilateral foramina adequate. No significant neural compression at this level.<br><br>
+        <strong>Impression:</strong> Early degenerative disc disease at L2/L3. No stenosis. Clinical correlation with lower levels recommended given symptom localization at L4-L5.<br><br>
+        <em>Quality score: 8.8 / 10 &middot; 70B cross-validated &middot; 5-dimension specialty rubric passed</em>
+      </div>
+    </div>
+  </section>
+
+  <div class="rule"></div>
+
+  <!-- Tiers -->
+  <section class="tiers">
+    <p class="section-label">Access Tiers</p>
+    <div class="tier-grid">
+      <div class="tier">
+        <p class="tier-name">Starter</p>
+        <p class="tier-price">$0.99</p>
+        <p class="tier-desc">50 gold pairs. Single domain. Evaluation license.</p>
+      </div>
+      <div class="tier">
+        <p class="tier-name">Professional</p>
+        <p class="tier-price">$4.99</p>
+        <p class="tier-desc">500 gold pairs. Single domain. Commercial license. HuggingFace delivery.</p>
+      </div>
+      <div class="tier">
+        <p class="tier-name">Institutional</p>
+        <p class="tier-price">$19.99</p>
+        <p class="tier-desc">Full domain pack. All pairs. Commercial license. Priority access to new grinds.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="rule"></div>
+
+  <!-- Per-query -->
+  <section>
+    <p class="section-label">Per-Query Access</p>
+    <p class="vault-sub" style="margin-top:0.4rem">Real-time inference against our sovereign models. Metered via x402 on Base L1. $0.001 &ndash; $0.005 per query. No subscriptions. No minimums.</p>
+  </section>
+
+  <div class="rule"></div>
+
+  <!-- CTA -->
+  <div class="cta">
+    <button class="cta-btn" id="accessBtn">Request Access</button>
+    <p class="cta-note">We review every request. Typically respond within 24 hours.</p>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>&copy; 2026 <a href="https://swarmandbee.com">Swarm &amp; Bee</a> &middot; Sovereign compute infrastructure</p>
+  </footer>
+
+</div>
+
+<!-- Modal -->
+<div class="overlay" id="overlay">
+  <div class="dialog">
+    <button class="dialog-close" id="closeBtn">&times;</button>
+    <h2>Request Access</h2>
+    <form id="accessForm">
+      <label for="aName">Name</label>
+      <input type="text" id="aName" name="name" required autocomplete="name">
+      <label for="aEmail">Email</label>
+      <input type="email" id="aEmail" name="email" required autocomplete="email">
+      <label for="aPack">Pack Interest</label>
+      <select id="aPack" name="pack">
+        <option value="mri">Spinal MRI Interpretations</option>
+        <option value="pharma">Pharmacology & Drug Safety</option>
+        <option value="cardio">Cardiology</option>
+        <option value="compute">Sovereign Compute Intelligence</option>
+        <option value="agent">Agent Economy</option>
+        <option value="all">Full Catalog</option>
+      </select>
+      <label for="aMsg">Message</label>
+      <textarea id="aMsg" name="message" placeholder="Tell us about your use case"></textarea>
+      <button type="submit" class="dialog-send">Submit Request</button>
+    </form>
+    <div class="dialog-ok" id="okMsg">Request received. We'll be in touch.</div>
+  </div>
+</div>
+
+<script>
+(function() {
+  var btn = document.getElementById('accessBtn');
+  var overlay = document.getElementById('overlay');
+  var close = document.getElementById('closeBtn');
+  var form = document.getElementById('accessForm');
+  var ok = document.getElementById('okMsg');
+
+  btn.onclick = function() { overlay.classList.add('open'); };
+  close.onclick = function() { overlay.classList.remove('open'); };
+  overlay.onclick = function(e) { if (e.target === overlay) overlay.classList.remove('open'); };
+  document.onkeydown = function(e) { if (e.key === 'Escape') overlay.classList.remove('open'); };
+
+  form.onsubmit = function(e) {
+    e.preventDefault();
+    var s = form.querySelector('.dialog-send');
+    s.textContent = 'Submitting...';
+    s.disabled = true;
+    fetch('/api/contact', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name: document.getElementById('aName').value,
+        email: document.getElementById('aEmail').value,
+        message: '[Gold Vault — ' + document.getElementById('aPack').value + '] ' + document.getElementById('aMsg').value,
+      }),
+    })
+    .then(function(r) { return r.json(); })
+    .then(function() {
+      form.style.display = 'none';
+      ok.style.display = 'block';
+      setTimeout(function() {
+        overlay.classList.remove('open');
+        setTimeout(function() {
+          form.style.display = '';
+          ok.style.display = 'none';
+          s.textContent = 'SUBMIT REQUEST';
+          s.disabled = false;
+          form.reset();
+        }, 400);
+      }, 2400);
+    })
+    .catch(function() {
+      s.textContent = 'SUBMIT REQUEST';
+      s.disabled = false;
+      ok.textContent = 'Something went wrong. Email hello@swarmandbee.com directly.';
+      ok.style.display = 'block';
+      form.style.display = 'none';
+      setTimeout(function() {
+        overlay.classList.remove('open');
+        setTimeout(function() {
+          form.style.display = '';
+          ok.style.display = 'none';
+          ok.textContent = "Request received. We'll be in touch.";
+          form.reset();
+        }, 400);
+      }, 3000);
+    });
+  };
+})();
+</script>
+
+</body>
+</html>
